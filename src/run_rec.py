@@ -5,12 +5,18 @@ import json
 import time
 
 import openai
+
+# --- ADD THIS FOR OLLAMA SUPPORT ---
+openai.api_base = "http://localhost:11434/v1"  # Point to Ollama
+openai.api_key = "ollama"                      # Required dummy key
+# -----------------------------------
+
 from jsonargparse import CLI
 from copy import deepcopy
 
 import threading
 
-openai.api_key = os.environ.get('OPENAI_API_KEY')
+#openai.api_key = os.environ.get('OPENAI_API_KEY')
 
 # set organization
 if os.environ.get('OPENAI_ORG') is not None:
